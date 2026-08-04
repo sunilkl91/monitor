@@ -17,3 +17,13 @@ Windows desktop monitoring app for embedded controller telemetry.
 cd backend
 npm install
 npm run dev
+
+### frontend
+cd frontend
+npm install
+ng serve
+
+or
+
+cd frontend
+npm run electron:dev
