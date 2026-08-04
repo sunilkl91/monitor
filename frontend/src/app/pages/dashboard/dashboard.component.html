@@ -1,0 +1,28 @@
+<mat-toolbar color="primary">
+  <span>Controller Monitor</span>
+  <span class="spacer"></span>
+  <span class="conn" [class.error]="(connection$ | async) === 'error'">
+    {{ connection$ | async | titlecase }}
+  </span>
+  <button mat-icon-button (click)="theme.toggle()">
+    <mat-icon>brightness_6</mat-icon>
+  </button>
+  <button mat-stroked-button (click)="exportCsv()">Export CSV</button>
+  <button mat-stroked-button (click)="exportExcel()">Export Excel</button>
+</mat-toolbar>
+
+@if ((connection$ | async) === 'loading') {
+  <div class="center"><mat-spinner></mat-spinner></div>
+}
+
+@if (error$ | async; as err) {
+  <div class="error-banner">{{ err }}</div>
+}
+
+@if (data$ | async; as data) {
+  <div class="grid">
+    <app-gauge-card title="Velocity" paramKey="velocity" [data]="data.velocity" [lastUpdated]="(lastUpdated$ | async)!"></app-gauge-card>
+    <app-gauge-card title="Pressure" paramKey="pressure" [data]="data.pressure" [lastUpdated]="(lastUpdated$ | async)!"></app-gauge-card>
+    <app-gauge-card title="Temperature" paramKey="temperature" [data]="data.temperature" [lastUpdated]="(lastUpdated$ | async)!"></app-gauge-card>
+  </div>
+}

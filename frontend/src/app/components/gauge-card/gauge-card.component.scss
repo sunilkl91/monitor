@@ -1,0 +1,28 @@
+.gauge-card {
+  height: 100%;
+}
+
+.gauge {
+  height: 220px;
+}
+
+.chart {
+  height: 260px;
+}
+
+.status {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.status.normal { background: #e8f5e9; color: #2e7d32; }
+.status.warning { background: #fff8e1; color: #f57f17; }
+.status.critical { background: #ffebee; color: #c62828; }
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0 16px;
+}

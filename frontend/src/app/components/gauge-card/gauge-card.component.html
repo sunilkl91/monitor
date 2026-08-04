@@ -1,0 +1,26 @@
+<mat-card class="gauge-card">
+  <mat-card-header>
+    <mat-card-title>{{ title }}</mat-card-title>
+    <span class="status" [class]="status.toLowerCase()">{{ status }}</span>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div echarts [options]="gaugeOption" class="gauge"></div>
+
+    <div class="meta">
+      <strong>{{ displayValue | number:'1.0-2' }} {{ units.selectedUnits[paramKey] }}</strong>
+      <small>Last updated: {{ lastUpdated | date:'mediumTime' }}</small>
+    </div>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Unit</mat-label>
+      <mat-select [(ngModel)]="units.selectedUnits[paramKey]" (selectionChange)="onUnitChange()">
+        @for (u of units.getUnits(paramKey); track u) {
+          <mat-option [value]="u">{{ u }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <div echarts [options]="chartOption" class="chart"></div>
+  </mat-card-content>
+</mat-card>

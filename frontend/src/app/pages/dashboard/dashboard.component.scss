@@ -1,0 +1,22 @@
+.spacer { flex: 1; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 16px;
+  padding: 16px;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  padding: 48px;
+}
+
+.error-banner {
+  background: #ffebee;
+  color: #b71c1c;
+  padding: 12px 16px;
+}
+
+.conn.error { color: #ffcdd2; }
